@@ -1,0 +1,46 @@
+{
+  "name": "kaitocdn",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit && tsc -p worker",
+    "test": "vitest run tests",
+    "e2e": "playwright test",
+    "pretest": "wrangler deploy --dry-run --outdir dist"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1197.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.96.0",
+    "next": "16.5.3",
+    "next-auth": "5.0.0-beta.32",
+    "radix-ui": "1.10.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6",
+    "tailwind-merge": "3.7.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261223.1",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "miniflare": "5.20261217.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  }
+}

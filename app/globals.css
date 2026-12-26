@@ -1,0 +1,267 @@
+@import "tailwindcss";
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f5f7fa, #0e1117);
+  --panel: light-dark(white, #171b23);
+  --ink: light-dark(#162032, #eef3fa);
+  --muted: light-dark(#556479, #a6b3c9);
+  --line: light-dark(#dce2eb, #303949);
+  --accent: light-dark(#155f54, #8ee2c8);
+  --tint: light-dark(#e5f5ef, #16312e);
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.55 "Segoe UI",
+    sans-serif;
+}
+.wrap {
+  width: min(1080px, 92%);
+  margin: auto;
+}
+header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+.brand,
+.empty,
+.drop,
+.login,
+.row,
+.notice,
+button,
+a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.brand {
+  font-size: 20px;
+  letter-spacing: -0.8px;
+  font-weight: 700;
+}
+.brand span,
+.primary {
+  background: var(--accent);
+  color: var(--panel);
+}
+.brand span {
+  padding: 7px;
+  border-radius: 10px;
+}
+button,
+a {
+  display: inline-flex;
+  padding: 9px 12px;
+  font-weight: 550;
+  cursor: pointer;
+  border-radius: 9px;
+  font-size: 14px;
+  justify-content: center;
+}
+button svg,
+a svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+button:hover,
+a:hover,
+button[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--accent);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.primary {
+  padding: 11px 19px;
+}
+.primary:hover {
+  background: var(--accent);
+  color: var(--panel);
+  filter: brightness(1.12);
+}
+h1,
+h2 {
+  letter-spacing: -0.04em;
+  font-weight: 650;
+  line-height: 1.3;
+}
+h1 {
+  font-size: clamp(27px, 4vw, 34px);
+}
+h2 {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+small,
+p,
+.empty {
+  color: var(--muted);
+}
+small {
+  font-size: 13px;
+}
+.panel,
+.row {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 2px 5px #14264405;
+}
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  margin: 22px 0;
+  padding: 21px;
+  gap: 16px;
+}
+.stats h2 {
+  margin-top: 5px;
+}
+progress {
+  height: 6px;
+  width: 100%;
+  accent-color: var(--accent);
+}
+.drop,
+.empty,
+.login {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.drop,
+.empty {
+  padding: 36px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+}
+.drop {
+  background: var(--tint);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.drop > svg {
+  color: var(--accent);
+}
+.drop button {
+  margin-top: 9px;
+}
+.gallery {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(248px, 100%), 1fr));
+}
+.tile {
+  overflow: hidden;
+}
+.photo {
+  padding: 0;
+}
+.tile .photo {
+  width: 100%;
+  height: 180px;
+  background: var(--line);
+  border-radius: 0;
+}
+.tile img {
+  object-fit: contain;
+  height: 100%;
+}
+.row {
+  padding: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.row img {
+  width: 56px;
+  height: 48px;
+  object-fit: contain;
+}
+.row button {
+  padding: 6px;
+}
+dialog {
+  margin: auto;
+  width: min(94%, 550px);
+  padding: 24px;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+dialog::backdrop {
+  background: #080d19aa;
+}
+dialog p,
+.login p {
+  margin: 12px 0;
+}
+.notice,
+[role="alert"] {
+  background: var(--tint);
+  padding: 12px;
+  border-radius: 12px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+  justify-content: space-between;
+}
+[role="alert"],
+.danger {
+  color: light-dark(#a23420, #ffa297);
+}
+.login {
+  min-height: 100svh;
+  background: radial-gradient(var(--line) 1px, transparent 1px) center/20px 20px;
+}
+.login section {
+  width: min(92%, 416px);
+  padding: 34px;
+  box-shadow: 0 20px 60px #1025300c;
+}
+.login .brand {
+  justify-content: center;
+}
+.art {
+  position: relative;
+  height: 148px;
+  display: grid;
+  place-items: center;
+}
+.art div {
+  position: absolute;
+  width: 90px;
+  height: 74px;
+  border-radius: 15px;
+  background: #6e94d8;
+  transform: translate(-26px, 3px) rotate(-16deg);
+}
+.art div:nth-child(2) {
+  background: #ecaa64;
+  transform: translate(26px, 3px) rotate(16deg);
+}
+.art div:last-child {
+  background: var(--accent);
+  color: var(--panel);
+  transform: translateY(-5px);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 12px #10182022;
+}
+@media (max-width: 600px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    padding: 14px;
+  }
+  .stats div:last-child {
+    grid-column: span 2;
+  }
+  .row .grow {
+    flex-basis: 50%;
+  }
+  .login section {
+    padding: 24px;
+  }
+}

@@ -1,0 +1,1 @@
+Use Windows PowerShell, Node 22 and npm ci. Read PLAN.md and RUNBOOK.md before changes. Run npm run lint, npm run typecheck, npm test, npm run build and npm run e2e. No cloud writes without approval. Keep storage private except public custom domain. Never log secrets or image data; validation may decode but publication uses original bytes only.

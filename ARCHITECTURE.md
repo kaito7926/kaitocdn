@@ -1,0 +1,3 @@
+# Trust boundaries
+The browser uses an Auth.js host-only session for management. Vercel signs a two-minute HMAC capability containing an opaque owner digest and random staging key. The browser PUTs the File directly to a Worker with only a private R2 binding. Vercel reads a bounded snapshot, decodes for validation, hashes the input and conditionally creates a content-addressed object. Public GET/HEAD goes directly to R2. The dashboard uses only JSON and direct links.
+A private staging receipt ties a consumed grant to a published hash; retries check that the public object still exists. A one-day lifecycle removes receipts and abandoned uploads. No atomic quota reservation or multi-object transaction is assumed.

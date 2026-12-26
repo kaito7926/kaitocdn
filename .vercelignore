@@ -1,0 +1,10 @@
+.tooling
+.env*
+.dev.vars*
+worker
+dist
+.wrangler
+KaitoCDN-IMPLEMENTATION-PLAN.md
+test-results
+playwright-report
+.git

@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "kaitocdn-dev",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "APP_ORIGIN": "http://localhost:3000",
+    "MAX_FILE_BYTES": "20971520",
+    "UPLOADS_ENABLED": "false",
+  },
+  "r2_buckets": [
+    { "binding": "STAGING_BUCKET", "bucket_name": "kaitocdn-dev-staging" },
+  ],
+  "env": {
+    "production": {
+      "name": "kaitocdn-upload",
+      "workers_dev": true,
+      "preview_urls": false,
+      "vars": {
+        "APP_ORIGIN": "https://upload.kaitovu.id.vn",
+        "MAX_FILE_BYTES": "20971520",
+        "UPLOADS_ENABLED": "false",
+      },
+      "r2_buckets": [
+        { "binding": "STAGING_BUCKET", "bucket_name": "kaitocdn-staging" },
+      ],
+    },
+  },
+}
