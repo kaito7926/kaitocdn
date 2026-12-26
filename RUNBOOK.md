@@ -8,6 +8,21 @@
 4. After production and DNS approval, repeat for the production buckets and npx wrangler deploy --env production. Set production APP_ORIGIN=https://upload.kaitovu.id.vn, CDN_BASE_URL=https://cdn.kaitovu.id.vn and production bucket names. Use vercel env add NAME production interactively. Ensure the selected personal Hobby project is kaitocdn. Use an isolated Hobby test project for previews if first deploy would select production. Keep preview secrets absent. Stage with vercel deploy --prod --skip-domain and promote only the checked deployment. No preview callback.
 5. Attach cdn.kaitovu.id.vn via public R2 custom domain only. On that bucket allow GET/HEAD CORS solely from the dashboard origin for downloads; expose ETag and Content-Length. Scope cache eligibility and nosniff to that host and /images/ only. Honor origin Cache-Control, no Polish or resizing. Add upload.kaitovu.id.vn to the Vercel project; use the exact returned DNS-only CNAME and any required verification TXT. Do not change any other records.
 
+## Opt-in dev storage smoke (PowerShell)
+
+Set dev bucket credentials in .env.local and the dev R2_ACCOUNT_ID and UPLOAD_GRANT_SECRET in .env.development.local. The latter wins. With owner approval for test writes:
+
+```powershell
+$env:KAITO_R2_SMOKE = '1'
+try {
+  npx vitest run smoke
+} finally {
+  Remove-Item Env:KAITO_R2_SMOKE
+}
+```
+
+This creates a random 16×16 image twice, verifies dedupe and byte equality and removes its own objects. For deployed dev ingress also set KAITO_DEV_GATEWAY=1 and the matching dev Worker URL before running. This standalone test explicitly enables its own service instance and does not switch the deployed app on.
+
 ## Release checks
 
 Verify certificates and DNS. Test Google owner and different account, host-only Secure HttpOnly SameSite cookie and no CDN session cookie. Test disabled flag, unsupported images, duplicate, refresh, near-limit originals, expiry, CORS and replay. Review Workers CPU for actual transfers on Free; stop on limit failures. Compare a disposable original with its anonymous CDN response:
