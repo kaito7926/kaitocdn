@@ -21,7 +21,7 @@ try {
 }
 ```
 
-This creates a random 16×16 image twice, verifies dedupe and byte equality and removes its own objects. For deployed dev ingress also set KAITO_DEV_GATEWAY=1 and the matching dev Worker URL before running. This standalone test explicitly enables its own service instance and does not switch the deployed app on.
+This creates a random 16×16 image twice, verifies dedupe and byte equality and removes its own objects. Set KAITO_LARGE=1 to use a random 2560×2710 PNG near the 20 MiB limit instead. For deployed dev ingress also set KAITO_DEV_GATEWAY=1 and the matching dev Worker URL before running. This standalone test explicitly enables its own service instance and does not switch the deployed app on.
 
 ## Release checks
 

@@ -40,13 +40,16 @@ it.runIf(process.env.KAITO_R2_SMOKE === "1")(
     const a = store(e, "STAGING"),
       p = store(e, "PUBLIC"),
       s = service(e, "smoke", a, p);
-    const b = await sharp(randomBytes(768), {
-      raw: { width: 16, height: 16, channels: 3 },
+    const [width, height] =
+      process.env.KAITO_LARGE === "1" ? [2560, 2710] : [16, 16];
+    const b = await sharp(randomBytes(width * height * 3), {
+      raw: { width, height, channels: 3 },
     })
-      .png()
+      .png({ compressionLevel: 0 })
       .toBuffer();
     const sha256 = createHash("sha256").update(b).digest("hex");
     const key = "images/" + sha256 + ".png";
+    let phase = "setup";
     let created = false;
     const own: string[] = [];
     try {
@@ -66,6 +69,7 @@ it.runIf(process.env.KAITO_R2_SMOKE === "1")(
             )
           )
             throw Error("Expected dev Worker");
+          phase = "worker fetch";
           const r = await fetch(gateway, {
             method: "PUT",
             headers: {
@@ -75,8 +79,9 @@ it.runIf(process.env.KAITO_R2_SMOKE === "1")(
             },
             body: new Uint8Array(b),
             redirect: "error",
-            signal: AbortSignal.timeout(20000),
+            signal: AbortSignal.timeout(75000),
           });
+          phase = "worker HTTP " + r.status;
           expect(r.status).toBe(201);
         } else {
           expect(
@@ -87,6 +92,7 @@ it.runIf(process.env.KAITO_R2_SMOKE === "1")(
             }),
           ).toBe(true);
         }
+        phase = "finalize";
         const result = await s.finalize(grant);
         if (!result.duplicate && result.key === key) created = true;
         expect(result.duplicate).toBe(duplicate);
@@ -94,9 +100,10 @@ it.runIf(process.env.KAITO_R2_SMOKE === "1")(
         expect(await a.head(k)).toBeNull();
         expect((await p.read(key, b.length)).equals(b)).toBe(true);
       }
-    } catch {
+    } catch (err) {
+      const code = (err as { cause?: { code?: string } }).cause?.code;
       throw Error(
-        "Dev R2 smoke failed; inspect dev bucket settings and credentials privately",
+        `Dev R2 smoke failed: ${phase} ${code && /^[A-Z_]+$/.test(code) ? code : ""}`,
       );
     } finally {
       if (created) await p.remove(key);
@@ -104,5 +111,5 @@ it.runIf(process.env.KAITO_R2_SMOKE === "1")(
     }
     expect(await p.head(key)).toBeNull();
   },
-  120000,
+  240000,
 );

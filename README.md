@@ -27,4 +27,4 @@ Only static JPEG, PNG and WebP, at most 20 MiB and 32 million pixels. Extension,
 
 ## Verification record
 
-Local Windows: production build, strict TypeScript (app and Worker), lint, seven Vitest tests and four Playwright tests passed. Generated PNG over 20,700,000 bytes passed the local Worker and in-memory publication comparison. Review GitHub Actions for CI status. Real owner/denied OAuth, deployed Worker CPU, actual R2 and CDN roundtrip, cache, purge and DNS/TLS require separate live evidence before release.
+Local Windows: production build, strict TypeScript (app and Worker), lint, seven Vitest tests and four Playwright tests passed. Generated PNG over 20,700,000 bytes passed the local Worker and in-memory publication comparison. Review GitHub Actions for CI status. Dev R2 direct S3 and deployed Worker smoke passed for duplicate/cleanup and original-byte equality, including a near-limit PNG through the Worker. Real owner/denied OAuth, production CDN roundtrip, cache, purge and DNS/TLS require separate live evidence before release.
